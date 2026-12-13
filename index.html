@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050814" />
+  <title>ERXNZ SHADOW GUARD — Anime Cybersecurity Password Strength Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Loading Screen -->
+  <div id="loaderScreen" class="loader-screen" aria-hidden="false">
+    <div class="loader-core">
+      <div class="loader-ring"></div>
+      <div class="loader-emblem">EX</div>
+      <p class="loader-title">ERXNZ SHADOW GUARD</p>
+      <p class="loader-sub">INITIALIZING LOCAL CYBER SENTINEL...</p>
+    </div>
+  </div>
+
+  <!-- Background Particle & Grid Canvas -->
+  <canvas id="cyberCanvas" class="cyber-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header & Navigation -->
+    <header class="top-nav glass-panel">
+      <div class="brand-group">
+        <!-- Original ERXNZ Logo -->
+        <svg class="brand-logo" viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="ERXNZ Shadow Guard Logo">
+          <defs>
+            <linearGradient id="erxnzGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff" />
+              <stop offset="55%" stop-color="#4d7cff" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="#091024" stroke="url(#erxnzGrad)" stroke-width="2.5" />
+          <path d="M19 20 H44 L38 27 H25 V30 H37 L32 36 H25 V39 H45 L39 46 H19 Z" fill="url(#erxnzGrad)" />
+          <circle cx="32" cy="11" r="2.2" fill="#00f0ff" />
+          <circle cx="32" cy="53" r="2.2" fill="#a855f7" />
+        </svg>
+        <div>
+          <span class="brand-kicker">ZERO-SERVER LOCAL DEFENSE</span>
+          <h1 class="brand-title">ERXNZ SHADOW GUARD</h1>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#analyzer" class="nav-pill">Analyzer</a>
+        <a href="#guide" class="nav-pill">Safety Guide</a>
+        <a href="#tips" class="nav-pill">Cyber Tips</a>
+        <a href="#about" class="nav-pill">About</a>
+      </nav>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main id="analyzer" class="dashboard-grid">
+      <!-- Left Column: Anime Shadow Guardian Character Panel -->
+      <section class="glass-panel character-panel" aria-label="Shadow Guardian Character Reaction">
+        <div class="panel-header">
+          <span class="status-dot" id="guardianStatusDot"></span>
+          <span class="panel-tag">SHADOW GUARDIAN // UNIT-X4</span>
+          <span class="mood-badge" id="moodBadge">STANDBY</span>
+        </div>
+
+        <div class="character-stage" id="characterStage">
+          <div class="character-aura" id="characterAura"></div>
+          <div class="scan-line" aria-hidden="true"></div>
+
+          <!-- Original Anime Cybersecurity Character SVG -->
+          <svg
+            id="animeCharacter"
+            class="anime-character state-idle"
+            viewBox="0 0 320 380"
+            role="img"
+            aria-label="Anime cyber guardian character reacting to password strength"
+          >
+            <defs>
+              <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#11162a" />
+                <stop offset="60%" stop-color="#070a14" />
+                <stop offset="100%" stop-color="#19102e" />
+              </linearGradient>
+              <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e2442" />
+                <stop offset="55%" stop-color="#0b0f21" />
+                <stop offset="100%" stop-color="#2b164d" />
+              </linearGradient>
+              <linearGradient id="neonTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00f0ff" />
+                <stop offset="100%" stop-color="#b84dff" />
+              </linearGradient>
+              <radialGradient id="eyeIris" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#99fbff" />
+                <stop offset="55%" stop-color="#00d8ff" />
+                <stop offset="100%" stop-color="#6d28d9" />
+              </radialGradient>
+            </defs>
+
+            <!-- Cyber Backdrop Ring -->
+            <circle cx="160" cy="175" r="118" fill="none" stroke="rgba(0,240,255,0.16)" stroke-width="1.5" stroke-dasharray="8 6" />
+            <circle cx="160" cy="175" r="98" fill="rgba(168,85,247,0.05)" stroke="rgba(168,85,247,0.22)" stroke-width="1" />
+
+            <!-- Torso & Futuristic Outfit -->
+            <g class="char-body">
+              <path d="M92 252 L124 218 H196 L228 252 L244 365 H76 Z" fill="url(#suitGrad)" stroke="url(#neonTrim)" stroke-width="2" />
+              <path d="M124 218 L160 264 L196 218" fill="none" stroke="#00f0ff" stroke-width="2.2" />
+              <polygon points="160,256 174,272 160,288 146,272" fill="#091326" stroke="#00f0ff" stroke-width="2" />
+              <circle cx="160" cy="272" r="5" fill="#b84dff" />
+              <path d="M98 250 L122 232" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M222 250 L198 232" stroke="#b84dff" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Head Group -->
+            <g id="charHead" class="char-head">
+              <path d="M96 105 C82 145, 84 198, 102 234 L124 214 L196 214 L218 234 C236 198, 238 145, 224 105 C212 64, 108 64, 96 105 Z" fill="url(#hairGrad)" stroke="rgba(0,240,255,0.25)" stroke-width="1.5" />
+
+              <!-- Cyber Headset -->
+              <rect x="92" y="126" width="12" height="34" rx="5" fill="#101830" stroke="#00f0ff" stroke-width="1.8" />
+              <rect x="216" y="126" width="12" height="34" rx="5" fill="#101830" stroke="#b84dff" stroke-width="1.8" />
+              <path d="M100 128 C115 72, 205 72, 220 128" fill="none" stroke="url(#neonTrim)" stroke-width="3" />
+
+              <!-- Face -->
+              <path d="M108 106 C108 82, 212 82, 212 106 L208 164 C205 186, 178 202, 160 204 C142 202, 115 186, 112 164 Z" fill="#f7d8c8" stroke="#261c2e" stroke-width="2" />
+
+              <!-- Anime Eyebrows -->
+              <path id="browLeft" d="M122 126 Q136 120 148 125" fill="none" stroke="#18122b" stroke-width="3.2" stroke-linecap="round" />
+              <path id="browRight" d="M172 125 Q184 120 198 126" fill="none" stroke="#18122b" stroke-width="3.2" stroke-linecap="round" />
+
+              <!-- Left Eye -->
+              <g id="eyeLeftGroup">
+                <ellipse cx="136" cy="142" rx="14" ry="11" fill="#ffffff" stroke="#171329" stroke-width="2" />
+                <circle id="pupilLeft" cx="136" cy="142" r="7.5" fill="url(#eyeIris)" />
+                <circle cx="136" cy="142" r="3.2" fill="#070b18" />
+                <circle cx="132" cy="138" r="2.8" fill="#ffffff" />
+                <circle cx="140" cy="145" r="1.4" fill="#ffffff" />
+                <path id="eyelidLeft" class="eyelid" d="M121 142 Q136 130 151 142 L151 130 L121 130 Z" fill="url(#hairGrad)" />
+              </g>
+
+              <!-- Right Eye -->
+              <g id="eyeRightGroup">
+                <ellipse cx="184" cy="142" rx="14" ry="11" fill="#ffffff" stroke="#171329" stroke-width="2" />
+                <circle id="pupilRight" cx="184" cy="142" r="7.5" fill="url(#eyeIris)" />
+                <circle cx="184" cy="142" r="3.2" fill="#070b18" />
+                <circle cx="180" cy="138" r="2.8" fill="#ffffff" />
+                <circle cx="188" cy="145" r="1.4" fill="#ffffff" />
+                <path id="eyelidRight" class="eyelid" d="M169 142 Q184 130 199 142 L199 130 L169 130 Z" fill="url(#hairGrad)" />
+              </g>
+
+              <!-- Nose -->
+              <path d="M160 148 L157 160 L162 162" fill="none" stroke="#c89582" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Mouth -->
+              <path id="charMouth" d="M148 176 Q160 181 172 176" fill="none" stroke="#7c2d3b" stroke-width="2.8" stroke-linecap="round" />
+
+              <!-- Front Anime Bangs -->
+              <path d="M104 114 C112 72, 208 72, 216 114 L212 138 L196 114 L184 140 L170 112 L156 144 L142 112 L126 138 L112 118 Z" fill="url(#hairGrad)" stroke="#00f0ff" stroke-width="1.2" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="character-dialogue" id="characterDialogue">
+          "Enter a passphrase to run a local threat scan. Nothing leaves your device."
+        </p>
+
+        <div class="privacy-chip">
+          <span>🔒 Local-Only Processing • Zero Server Transmission • Zero Storage</span>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive Checker & Live Analysis -->
+      <section class="checker-column">
+        <div class="glass-panel input-card">
+          <div class="card-top-row">
+            <h2>Live Cipher Diagnostics</h2>
+            <span class="badge-cyan">CLIENT-SIDE ENGINE</span>
+          </div>
+
+          <label for="passwordInput" class="input-label">Target Password or Passphrase</label>
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="passwordInput"
+              class="password-input"
+              placeholder="Type a password or passphrase to analyze..."
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              id="toggleVisibilityBtn"
+              class="btn btn-ghost"
+              aria-label="Show or hide password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" id="clearBtn" class="btn btn-secondary">Clear</button>
+            <button type="button" id="resetBtn" class="btn btn-danger">Reset All</button>
+          </div>
+
+          <div class="meter-section">
+            <div class="meter-header">
+              <div>
+                <span class="meter-caption">STRENGTH RATING</span>
+                <div id="strengthLabel" class="strength-label tier-empty">Awaiting Input</div>
+              </div>
+              <div class="score-readout">
+                <span id="scoreValue" class="score-value">0</span>
+                <span class="score-max">/ 100</span>
+              </div>
+            </div>
+
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="strengthProgressBar">
+              <div id="meterFill" class="meter-fill"></div>
+              <div id="meterGlow" class="meter-glow"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel analysis-card">
+          <div class="card-top-row">
+            <h3>Threat & Entropy Telemetry</h3>
+            <span class="badge-purple" id="tierTag">NO INPUT</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="metric-tile">
+              <span class="metric-label">Length</span>
+              <strong id="lengthMetric" class="metric-value">0 chars</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Est. Entropy</span>
+              <strong id="entropyMetric" class="metric-value">0.0 bits</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Est. Offline Crack Time</span>
+              <strong id="crackTimeMetric" class="metric-value">—</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Pattern Risk</span>
+              <strong id="patternRiskMetric" class="metric-value">None</strong>
+            </div>
+          </div>
+
+          <div id="warningsBox" class="warnings-box" aria-live="polite">
+            <p class="muted-note">Pattern checks monitor common passwords, repeated characters, dictionary-style words, sequential digits/letters, and keyboard walks.</p>
+          </div>
+
+          <div class="suggestions-box">
+            <h4>Improvement Recommendations</h4>
+            <ul id="suggestionsList" class="suggestions-list">
+              <li>Use a long, unique passphrase or high-randomness password (12–16+ characters) paired with multi-factor authentication (MFA).</li>
+            </ul>
+          </div>
+
+          <p class="disclaimer-text">
+            <strong>Security Note:</strong> High scores or long estimated crack times do not guarantee a password is completely secure. Entropy and crack-time figures are rough mathematical approximations based on assumed guess rates—real-world risk also depends on credential stuffing, leaked breaches, phishing, and how a service hashes passwords.
+          </p>
+        </div>
+
+        <div class="glass-panel checklist-card">
+          <h3>Composition & Hygiene Checklist</h3>
+          <ul class="checklist-grid" id="checklist">
+            <li data-check="length" class="check-item">
+              <span class="check-icon">○</span>
+              <span>Length ≥ 12 characters (16+ ideal)</span>
+            </li>
+            <li data-check="upper" class="check-item">
+              <span class="check-icon">○</span>
+              <span>Uppercase letters (A–Z)</span>
+            </li>
+            <li data-check="lower" class="check-item">
+              <span class="check-icon">○</span>
+              <span>Lowercase letters (a–z)</span>
+            </li>
+            <li data-check="number" class="check-item">
+              <span class="check-icon">○</span>
+              <span>Numbers (0–9)</span>
+            </li>
+            <li data-check="special" class="check-item">
+              <span class="check-icon">○</span>
+              <span>Special characters (!@#$...)</span>
+            </li>
+            <li data-check="noRepeats" class="check-item">
+              <span class="check-icon">○</span>
+              <span>No 3+ repeated characters</span>
+            </li>
+            <li data-check="noCommon" class="check-item">
+              <span class="check-icon">○</span>
+              <span>Not on common/dictionary blocklist</span>
+            </li>
+            <li data-check="noSeq" class="check-item">
+              <span class="check-icon">○</span>
+              <span>No sequential or keyboard patterns</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Password Safety Guide & Cybersecurity Tips -->
+    <section id="guide" class="info-section glass-panel">
+      <h2>Password Safety Guide</h2>
+      <div class="two-col-cards">
+        <article class="info-card">
+          <h3>Passphrases vs. Complex Short Passwords</h3>
+          <p>
+            A longer string with unpredictable words or symbols expands the total search space far more reliably than a short password with a single symbol tacked on at the end. Avoid predictable substitutions like replacing <code>a</code> with <code>@</code> or <code>e</code> with <code>3</code> by themselves.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Why Uniqueness & MFA Matter</h3>
+          <p>
+            Even a strong password can be compromised if reused across breached websites (credential stuffing) or captured via phishing. Pair unique credentials with a reputable password manager and authenticator-based or hardware multi-factor authentication.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tips" class="info-section glass-panel">
+      <h2>Cybersecurity Tips</h2>
+      <ul class="tips-list">
+        <li><strong>Never reuse passwords:</strong> Give every critical account (email, banking, cloud storage, developer accounts) its own distinct password or passphrase.</li>
+        <li><strong>Avoid personal & keyboard clichés:</strong> Skip birth years, pet names, obvious dictionary words, <code>1234</code> sequences, and keyboard rows like <code>qwerty</code> or <code>asdf</code>.</li>
+        <li><strong>Use a password manager:</strong> Let an encrypted manager generate and autofill long secrets rather than relying on memory or notes in plain text.</li>
+        <li><strong>Enable Multi-Factor Authentication (MFA):</strong> Add a second verification factor so a leaked password alone cannot unlock your account.</li>
+      </ul>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="info-section glass-panel">
+      <h2>About ERXNZ SHADOW GUARD</h2>
+      <p>
+        <strong>ERXNZ SHADOW GUARD</strong> is an anime-inspired, client-side cybersecurity diagnostics interface created for <strong>ERXNZ</strong>. It runs 100% locally in your browser using HTML5, CSS3, and vanilla JavaScript—built to be edited and previewed smoothly on Android via Acode or mobile/desktop browsers without backend servers, APIs, external trackers, or localStorage/sessionStorage persistence.
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer glass-panel">
+      <div class="footer-brand">
+        <strong>ERXNZ SHADOW GUARD</strong>
+        <span>Anime Cybersecurity Password Strength Checker • Runs 100% Locally</span>
+      </div>
+      <div class="footer-meta">
+        <span>Zero External Servers • No Password Logging • Approximations Only</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
